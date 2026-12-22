@@ -1,0 +1,18 @@
+{
+  "schema": "wellmanifest.poa/v1",
+  "process_id": "vallm-governed-validation",
+  "steps": [
+    {
+      "id": "preflight",
+      "action": "governance.verify",
+      "depends_on": []
+    },
+    {
+      "id": "validate",
+      "action": "vallm.validate",
+      "depends_on": [
+        "preflight"
+      ]
+    }
+  ]
+}
