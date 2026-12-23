@@ -1,0 +1,18 @@
+{
+  "ticket": "ticket-026",
+  "summary": "Limit the grammar library to versions below 2 and prepare release 0.1.96",
+  "allowedPaths": [
+    "pyproject.toml",
+    "uv.lock",
+    "VERSION",
+    "CHANGELOG.md",
+    "src/vallm/__init__.py",
+    "project/ticket-026/**"
+  ],
+  "forbiddenPaths": [
+    ".env",
+    ".github/workflows/**"
+  ],
+  "authorization": "SESSION_EXECUTION_AUTHORIZATION",
+  "outcome": "A fresh installation of vallm can validate files again. The locked package versions do not change."
+}

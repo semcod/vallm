@@ -1,5 +1,16 @@
 ## [Unreleased]
 
+## [0.1.96] - 2026-12-23
+
+### Fixed
+- `vallm validate` failed with an ImportError in a fresh installation, because
+  `tree-sitter-language-pack` 2.0.0 no longer has `get_parser`. The dependency is now
+  limited to versions below 2.
+- The `vallm` command did not start on Python 3.11, because of a multi-line f-string that
+  only Python 3.12 and later can parse.
+
+## [0.1.95] - 2026-10-18
+
 ### Fixed
 - `_DEFAULT_EXCLUDE_PATTERNS` (duplicated in `batch_constants.py` and `batch_processor_patterns.py`)
   included a bare `"bin"` entry, matched against every path component, so any real `bin/`
