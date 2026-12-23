@@ -4084,7 +4084,7 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.15,<0.16" },
     { name = "tox", marker = "extra == 'dev'", specifier = ">=4.0" },
     { name = "tree-sitter", specifier = ">=0.25" },
-    { name = "tree-sitter-language-pack", specifier = ">=1.4" },
+    { name = "tree-sitter-language-pack", specifier = ">=1.4,<2" },
     { name = "typer", specifier = ">=0.12" },
     { name = "vallm", extras = ["security", "semantic", "llm", "graph", "docker", "intract"], marker = "extra == 'all'" },
 ]
