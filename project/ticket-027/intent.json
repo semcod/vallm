@@ -1,0 +1,27 @@
+{
+  "ticket": "ticket-027",
+  "summary": "Give batch validation the parser name of the language",
+  "allowedPaths": [
+    "src/vallm/cli/batch_process.py",
+    "src/vallm/core/__init__.py",
+    "src/vallm/core/tree_sitter_compat.py",
+    "src/vallm/validators/imports/python_imports.py",
+    "src/vallm/validators/imports/c_imports.py",
+    "src/vallm/validators/imports/factory.py",
+    "src/vallm/__init__.py",
+    "tests/test_batch_languages.py",
+    "tests/test_semantic_validation.py",
+    "tests/semantic_validation/test_syntax_and_multilang.py",
+    "pyproject.toml",
+    "uv.lock",
+    "VERSION",
+    "CHANGELOG.md",
+    "project/ticket-027/**"
+  ],
+  "forbiddenPaths": [
+    ".env",
+    ".github/workflows/**"
+  ],
+  "authorization": "SESSION_EXECUTION_AUTHORIZATION",
+  "outcome": "vallm batch passes correct files and reports real problems. No dependency changes."
+}

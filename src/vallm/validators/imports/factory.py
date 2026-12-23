@@ -7,7 +7,7 @@ from .javascript_imports import JavaScriptImportValidator
 from .go_imports import GoImportValidator
 from .rust_imports import RustImportValidator
 from .java_imports import JavaImportValidator
-from .c_imports import CImportValidator
+from .c_imports import CImportValidator, CppImportValidator
 
 
 class ImportValidatorFactory:
@@ -21,7 +21,7 @@ class ImportValidatorFactory:
         "rust": RustImportValidator,
         "java": JavaImportValidator,
         "c": CImportValidator,
-        "cpp": CImportValidator,
+        "cpp": CppImportValidator,
     }
 
     @classmethod

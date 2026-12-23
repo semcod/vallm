@@ -161,7 +161,7 @@ class PythonImportValidator(BaseImportValidator):
         """Validate Python imports using AST."""
         issues = []
         try:
-            tree = ast.parse(proposal.code)
+            ast.parse(proposal.code)
             imports = self.extract_imports(proposal.code)
 
             for import_info in imports:

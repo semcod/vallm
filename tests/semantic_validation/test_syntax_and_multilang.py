@@ -94,12 +94,10 @@ def calculate_sum(a, b):
         assert result.score >= 0.6
 
     def test_semantic_validation_disabled(self):
-        from vallm.config import VallmSettings
         from vallm.core.proposal import Proposal
         from vallm.validators.semantic import SemanticValidator
 
         validator = SemanticValidator()
-        settings = VallmSettings(enable_semantic=False)
         code = "def hello(): return 'world'"
         proposal = Proposal(code=code, language="python")
         result = validator.validate(proposal, {})

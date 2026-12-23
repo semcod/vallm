@@ -57,13 +57,14 @@ def node_is_missing(node) -> bool:
 
 
 def node_start_row(node) -> int:
+    """Line of the node, counted from 1."""
     start_point = getattr(node, "start_point", None)
     if start_point is not None:
         if callable(start_point):
             start_point = start_point()
         if hasattr(start_point, "row"):
             row = start_point.row
-            return row() if callable(row) else int(row)
+            return (row() if callable(row) else int(row)) + 1
         if isinstance(start_point, (tuple, list)) and start_point:
             return int(start_point[0]) + 1
     start_position = getattr(node, "start_position", None)

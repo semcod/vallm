@@ -1,5 +1,15 @@
 ## [Unreleased]
 
+## [0.1.97] - 2026-12-23
+
+### Fixed
+- `vallm batch` marked every file for review, also correct ones, because it gave the parsers
+  the internal name of the language (`PYTHON`) instead of the parser name (`python`). Checks
+  that apply only to one language, such as the Python import check, were skipped too.
+- `vallm validate` stopped with a TypeError on every C and C++ file. The include check now works
+  and leaves out headers in quotes, because only the compiler options say where they are.
+- Import checks for languages other than Python reported the line before the actual one.
+
 ## [0.1.96] - 2026-12-23
 
 ### Fixed

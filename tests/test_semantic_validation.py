@@ -151,10 +151,8 @@ def calculate_sum(a, b):
     def test_semantic_validation_disabled(self):
         from vallm.validators.semantic import SemanticValidator
         from vallm.core.proposal import Proposal
-        from vallm.config import VallmSettings
 
         validator = SemanticValidator()
-        settings = VallmSettings(enable_semantic=False)
         code = "def hello(): return 'world'"
         proposal = Proposal(code=code, language="python")
-        result = validator.validate(proposal, {})
+        validator.validate(proposal, {})
