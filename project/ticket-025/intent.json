@@ -1,0 +1,17 @@
+{
+  "ticket": "ticket-025",
+  "summary": "Make the batch output module load on Python 3.11",
+  "allowedPaths": [
+    "src/vallm/cli/output_formatters/batch.py",
+    "tests/test_batch_toon_output.py",
+    "project/ticket-025/**"
+  ],
+  "forbiddenPaths": [
+    ".env",
+    "pyproject.toml",
+    "uv.lock",
+    ".github/workflows/**"
+  ],
+  "authorization": "SESSION_EXECUTION_AUTHORIZATION",
+  "outcome": "The vallm command starts on Python 3.11, which the project declares as supported. The printed output does not change."
+}
