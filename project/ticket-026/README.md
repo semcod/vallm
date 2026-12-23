@@ -14,4 +14,6 @@ AC-01: A fresh installation of the built wheel validates a file on Python 3.11, 
 AC-02: The locked package versions do not change.
 AC-03: The offline suite passes on Python 3.11 and 3.13.
 
+AC-04: The version is 0.1.96 in every version file, ready for publishing after the merge.
+
 Support for version 2 of the library is not part of this ticket.

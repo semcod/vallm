@@ -1,9 +1,12 @@
 {
   "ticket": "ticket-026",
-  "summary": "Limit the grammar library to versions below 2",
+  "summary": "Limit the grammar library to versions below 2 and prepare release 0.1.96",
   "allowedPaths": [
     "pyproject.toml",
     "uv.lock",
+    "VERSION",
+    "CHANGELOG.md",
+    "src/vallm/__init__.py",
     "project/ticket-026/**"
   ],
   "forbiddenPaths": [
