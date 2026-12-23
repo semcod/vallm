@@ -152,18 +152,15 @@ def _print_toon_file_section(title: str, files: list[dict]) -> None:
         if issues:
             print(f"    issues[{len(issues)}]{{rule,severity,message,line}}:")
             for issue in issues:
-                print(
-                    f"      {
-                        _toon_row(
-                            [
-                                issue.get('rule', 'unknown'),
-                                issue.get('severity', 'info'),
-                                issue.get('message', ''),
-                                issue.get('line'),
-                            ]
-                        )
-                    }"
+                row = _toon_row(
+                    [
+                        issue.get("rule", "unknown"),
+                        issue.get("severity", "info"),
+                        issue.get("message", ""),
+                        issue.get("line"),
+                    ]
                 )
+                print(f"      {row}")
 
 
 def _print_toon_unsupported_section(unsupported_counts: Counter[str]) -> None:
