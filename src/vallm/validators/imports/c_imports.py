@@ -1,8 +1,6 @@
 """C/C++ import validation."""
 
 from typing import List, Dict, Any
-from vallm.core.proposal import Proposal
-from vallm.scoring import Issue, Severity, ValidationResult
 from vallm.core.tree_sitter_compat import node_children, node_kind, node_start_row, node_text, parse_source, tree_root
 from .base import BaseImportValidator
 
@@ -13,31 +11,24 @@ class CImportValidator(BaseImportValidator):
     def __init__(self, language: str = "c"):
         self.language = language
 
-    def validate(self, proposal: Proposal, context: dict) -> ValidationResult:
-        """Validate C/C++ includes using tree-sitter."""
-        issues = []
-        includes = self.extract_imports(proposal.code)
+    def get_language(self) -> str:
+        """Get language identifier."""
+        return self.language
 
-        for include_info in includes:
-            header_name = include_info["module"]
-            line = include_info["line"]
+    def _get_error_message(self, module_name: str) -> str:
+        """Get error message for missing header."""
+        return f"Header '{module_name}' not found"
 
-            if not self.module_exists(header_name):
-                issues.append(
-                    Issue(
-                        message=f"Header '{header_name}' not found",
-                        severity=Severity.WARNING,
-                        line=line,
-                        rule="c.include.resolvable",
-                    )
-                )
-
-        return self.create_validation_result(
-            issues, len(includes), len(includes) - len(issues), self.language
-        )
+    def _get_rule_name(self) -> str:
+        """Get rule name for validation errors."""
+        return "c.include.resolvable"
 
     def extract_imports(self, code: str) -> List[Dict[str, Any]]:
-        """Extract #include statements from C/C++ using tree-sitter."""
+        """Extract #include <...> statements from C/C++ using tree-sitter.
+
+        A header in quotes belongs to the project. Only the compiler options say where
+        to look for it, so it is left out.
+        """
         includes = []
         try:
             from vallm.core.ast_compare import _cached_get_parser
@@ -48,10 +39,6 @@ class CImportValidator(BaseImportValidator):
             def walk(node):
                 if node_kind(node) == "preproc_include":
                     for child in node_children(node):
-                        if node_kind(child) == "string_literal":
-                            header = node_text(child, code).strip('"<>')
-                            includes.append({"module": header, "line": node_start_row(node)})
-                            break
                         if node_kind(child) == "system_lib_string":
                             header = node_text(child, code).strip("<>")
                             includes.append({"module": header, "line": node_start_row(node)})
@@ -142,3 +129,10 @@ class CImportValidator(BaseImportValidator):
         if header_name.endswith(".h") and header_name[:-2] in cpp_headers:
             return True
         return False
+
+
+class CppImportValidator(CImportValidator):
+    """C++ import validator."""
+
+    def __init__(self, language: str = "cpp"):
+        super().__init__(language)
