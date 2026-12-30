@@ -3021,7 +3021,7 @@ wheels = [
 
 [[package]]
 name = "pyqual"
-version = "0.1.152"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "litellm" },
@@ -3031,9 +3031,9 @@ dependencies = [
     { name = "rich" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ad/92/e62b63ce6e64c94852380d786214aa8157236789abecab3b9cd5685cb008/pyqual-0.1.152.tar.gz", hash = "sha256:70f0307a579bfaec1ed5e2934ea7735128cb49df36010624c239e0c287670b45", size = 3022872, upload-time = "2026-10-18T13:37:58.415Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/db/d5/75abb71febfa445e488a33a1aea8b9c5d0a13cc91db60a5a0d76d0923e1d/pyqual-0.2.0.tar.gz", hash = "sha256:b70cf49d39de124830f5f4983fa6f3ed1eff29970f6a2251c22e8eba1ddc8404", size = 3480387, upload-time = "2026-12-26T08:20:18.083Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3d/09/cdfd525c35e83650b4af8bdf2130c1331055fc4466d7bd3e90350aaf48e6/pyqual-0.1.152-py3-none-any.whl", hash = "sha256:95c60f90d873c815f3e31cade1339fa8460e023f62dc7e4eaab1bfed588a5eb8", size = 238775, upload-time = "2026-10-18T13:37:51.222Z" },
+    { url = "https://files.pythonhosted.org/packages/5a/54/690831aa3ed174c6c62f01eac0b75bcf99335414c9f606f9e6177161b4ac/pyqual-0.2.0-py3-none-any.whl", hash = "sha256:d3a493533ed2a366e31f324817ba288508b244c211f242a05fc8977575848536", size = 240129, upload-time = "2026-12-26T08:20:12.175Z" },
 ]
 
 [[package]]
